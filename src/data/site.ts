@@ -1,0 +1,67 @@
+export const site = {
+	shortName: 'Sudarshan',
+	fullName: 'Naru Sudarshan Reddy',
+	role: 'Cloud Infrastructure, DevOps & Cloud Security',
+	bio: 'I build cloud infrastructure, automate deployments, and enjoy figuring out how backend systems actually hold up under the hood. Lately, I have been diving into cloud security, breaking things in web labs and CTFs so I can learn how to lock them down properly.',
+	currentFocus: 'Preparing for AWS Solutions Architect – Associate (SAA-C03)',
+	personalNote: 'I enjoy video editing and sharing my work on social media.',
+	personalLinks: [
+		{ label: 'YouTube', href: 'https://www.youtube.com/@[YOUTUBE CHANNEL]' },
+		{ label: 'Instagram', href: 'https://www.instagram.com/[INSTAGRAM USERNAME]' },
+	],
+	resumeSummary: '[SHORT RESUME INTRO OR PROFESSIONAL SUMMARY]',
+	resumePath: '/resume.pdf',
+	links: [
+		{ label: 'GitHub', href: 'https://github.com/[GITHUB USERNAME]' },
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/[LINKEDIN USERNAME]' },
+		{ label: 'CTFtime', href: 'https://ctftime.org/user/[CTFTIME USER ID]' },
+		{ label: 'Blog / Dev.to', href: 'https://dev.to/[DEVTO USERNAME]' },
+		{ label: 'Email', href: 'mailto:[EMAIL ADDRESS]' },
+	],
+	projects: [
+		{
+			title: '[PROJECT 1 TITLE]',
+			summary: '[1–2 LINE SUMMARY OF WHAT IT DOES]',
+			architecture: '[1 LINE ON INFRASTRUCTURE, HARDENING, OR RELIABILITY]',
+			tags: ['[TAG 1]', '[TAG 2]', '[TAG 3]'],
+			github: 'https://github.com/[GITHUB USERNAME]/[PROJECT 1 REPOSITORY]',
+			live: '',
+		},
+		{
+			title: '[PROJECT 2 TITLE]',
+			summary: '[1–2 LINE SUMMARY OF WHAT IT DOES]',
+			architecture: '[1 LINE ON INFRASTRUCTURE, HARDENING, OR RELIABILITY]',
+			tags: ['[TAG 1]', '[TAG 2]', '[TAG 3]'],
+			github: 'https://github.com/[GITHUB USERNAME]/[PROJECT 2 REPOSITORY]',
+			live: '',
+		},
+		{
+			title: '[PROJECT 3 TITLE]',
+			summary: '[1–2 LINE SUMMARY OF WHAT IT DOES]',
+			architecture: '[1 LINE ON INFRASTRUCTURE, HARDENING, OR RELIABILITY]',
+			tags: ['[TAG 1]', '[TAG 2]', '[TAG 3]'],
+			github: 'https://github.com/[GITHUB USERNAME]/[PROJECT 3 REPOSITORY]',
+			live: '',
+		},
+	],
+	certifications: [
+		{ name: '[CERTIFICATION 1 NAME]', issuer: '[ISSUING ORGANIZATION]', year: '[YEAR]', url: '[CERTIFICATE 1 URL]' },
+		{ name: '[CERTIFICATION 2 NAME]', issuer: '[ISSUING ORGANIZATION]', year: '[YEAR]', url: '[CERTIFICATE 2 URL]' },
+		{ name: '[CERTIFICATION 3 NAME]', issuer: '[ISSUING ORGANIZATION]', year: '[YEAR]', url: '[CERTIFICATE 3 URL]' },
+	],
+	achievements: [
+		{ date: '[YEAR]', title: '[ACHIEVEMENT / EVENT 1]', description: '[ONE-LINE CONTEXT OR RESULT]' },
+		{ date: '[YEAR]', title: '[ACHIEVEMENT / EVENT 2]', description: '[ONE-LINE CONTEXT OR RESULT]' },
+		{ date: '[YEAR]', title: '[ACHIEVEMENT / EVENT 3]', description: '[ONE-LINE CONTEXT OR RESULT]' },
+	],
+	technicalStack: [
+		{ label: 'Cloud & Infrastructure', tools: '[TOOLS PLACEHOLDER]' },
+		{ label: 'Security & Testing', tools: '[TOOLS PLACEHOLDER]' },
+		{ label: 'Backend & Data', tools: '[TOOLS PLACEHOLDER]' },
+	],
+	about: [
+		{ title: 'Background & Education', text: '[BACKGROUND / EDUCATION]' },
+		{ title: 'Experience & Leadership', text: '[EXPERIENCE / LEADERSHIP]' },
+		{ title: 'Current Focus', text: "[WHAT I'M FOCUSED ON NOW]" },
+	],
+} as const;

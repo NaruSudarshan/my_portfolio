@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const basePath = import.meta.env.BASE_URL;
+const localPath = (path: string) => `${basePath}${path.replace(/^\//, '')}`;
+const writeups = (await getCollection('writeups'))
+	.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout title="Writeups">
+	<header class="mb-8">
+		<p class="mono mb-2 text-xs uppercase text-[var(--muted)]">Field notes</p>
+		<h1 class="text-2xl font-semibold">Writeups</h1>
+		<p class="mt-2 text-[var(--muted)]">Cloud, application security, CTF, and DevOps notes.</p>
+	</header>
+
+	<div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter writeups by category">
+		{['All', 'Cloud', 'AppSec', 'CTF', 'DevOps'].map((category, index) => (
+			<button class="category-filter rounded-sm border border-[var(--border)] px-3 py-1 text-sm text-[var(--muted)] hover:text-[var(--text)] aria-pressed:border-[var(--text)] aria-pressed:text-[var(--text)]" type="button" data-category={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>
+		))}
+	</div>
+
+	<ul id="writeup-list" class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+		{writeups.map((writeup) => (
+			<li class="writeup-row py-4" data-category={writeup.data.category}>
+				<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+					<time class="mono shrink-0 text-xs text-[var(--muted)]" datetime={writeup.data.pubDate.toISOString()}>{writeup.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' })}</time>
+					<a class="font-medium" href={localPath(`/writeups/${writeup.id}`)}>{writeup.data.title}</a>
+					<span class="mono text-xs text-[var(--muted)]">{writeup.data.category}{writeup.data.tags.length ? ` · ${writeup.data.tags.join(' · ')}` : ''}</span>
+				</div>
+				<p class="mt-1 text-sm text-[var(--muted)] sm:ml-[calc(6rem+1rem)]">{writeup.data.description}</p>
+			</li>
+		))}
+	</ul>
+	<p id="empty-filter" class="hidden py-8 text-sm text-[var(--muted)]">No writeups in this category yet.</p>
+
+	<script>
+		const filters = document.querySelectorAll<HTMLButtonElement>('.category-filter');
+		const rows = document.querySelectorAll<HTMLElement>('.writeup-row');
+		const emptyMessage = document.querySelector<HTMLElement>('#empty-filter');
+		filters.forEach((filter) => {
+			filter.addEventListener('click', () => {
+				const category = filter.dataset.category;
+				let visibleCount = 0;
+				filters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+				rows.forEach((row) => {
+					const visible = category === 'All' || row.dataset.category === category;
+					row.hidden = !visible;
+					if (visible) visibleCount += 1;
+				});
+				if (emptyMessage) emptyMessage.classList.toggle('hidden', visibleCount > 0);
+			});
+		});
+	</script>
+</BaseLayout>

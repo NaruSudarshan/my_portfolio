@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+---
+
+<BaseLayout compact>
+	<section aria-labelledby="intro-heading" class="max-w-2xl">
+		<p class="mono mb-3 text-xs uppercase text-[var(--muted)]">Cloud · DevOps · Security</p>
+		<h1 id="intro-heading" class="mb-2 text-3xl font-semibold leading-tight sm:text-4xl">{site.fullName}</h1>
+		<p class="mb-5 text-lg text-[var(--muted)]">{site.role}</p>
+		<p class="max-w-2xl text-[var(--muted)]">{site.bio}</p>
+		<div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+			{site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+		</div>
+		<p class="mt-4 text-sm text-[var(--muted)]">
+			Off the clock: {site.personalNote}{' '}
+			{site.personalLinks.map((link, index) => (
+				<span>{index > 0 && ' · '}<a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></span>
+			))}
+		</p>
+		<p class="mono mt-6 text-xs text-[var(--muted)]">Currently: {site.currentFocus}</p>
+	</section>
+</BaseLayout>
